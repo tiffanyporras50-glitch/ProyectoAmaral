@@ -22,4 +22,9 @@ public interface PedidoService {
 
     // Valida la transición y guarda el nuevo estado del pedido
     public void cambiarEstado(Integer idPedido, EstadoPedido nuevoEstado, String motivo);
+
+    List<Pedido> getPedidosCliente(String username);
+
+    void prepararPedido(Integer idPedido);
+
 }

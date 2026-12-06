@@ -95,4 +95,33 @@ public class PedidoServiceImpl implements PedidoService {
         pedido.setEstado(nuevoEstado);
         pedidoRepository.save(pedido);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Pedido> getPedidosCliente(String username) {
+
+        return pedidoRepository
+                .findByClienteUsernameOrderByIdPedidoDesc(username);
+    }
+
+    @Override
+    @Transactional
+    public void prepararPedido(Integer idPedido) {
+
+        Pedido pedido = getPedido(idPedido);
+
+        if (pedido == null) {
+            throw new IllegalArgumentException(
+                    "El pedido no existe.");
+        }
+
+        if (pedido.getEstado() != EstadoPedido.CONFIRMADO) {
+            throw new IllegalArgumentException(
+                    "El pedido debe estar confirmado.");
+        }
+
+        cambiarEstado(idPedido,
+                EstadoPedido.LISTO_DESPACHO, null);
+    }
+
 }

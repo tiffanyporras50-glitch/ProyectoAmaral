@@ -53,6 +53,20 @@
                                 </a>
                             </li>
 
+                            <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                                <a class="nav-link" th:href="@{/cliente/pedidos}">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                    Mis pedidos
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('BODEGUERO')">
+                                <a class="nav-link" th:href="@{/bodega/pedidos}">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    Preparar pedidos
+                                </a>
+                            </li>
+
                             <li class="nav-item" sec:authorize="isAnonymous()">
                                 <a class="nav-link" th:href="@{/login}">
                                     <i class="fa-solid fa-user"></i>

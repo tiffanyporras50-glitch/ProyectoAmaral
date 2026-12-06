@@ -18,4 +18,8 @@ public interface PedidoRepository
     public List<Pedido> findByEstadoOrderByIdPedidoDesc(EstadoPedido estado);
 
     public long countByEstado(EstadoPedido estado);
+
+    List<Pedido> findByClienteUsernameOrderByIdPedidoDesc(
+            String username);
+
 }

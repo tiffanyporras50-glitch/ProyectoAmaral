@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2 class="mb-4">Preparación de pedidos</h2>
+
+    <div th:if="${todoOk}" th:text="${todoOk}"
+         class="alert alert-success"></div>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <div th:if="${#lists.isEmpty(pedidos)}"
+         class="alert alert-info">
+        No hay pedidos pendientes de preparación.
+    </div>
+
+    <div th:each="p : ${pedidos}"
+         class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Pedido #<span th:text="${p.idPedido}"></span>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Cliente:</strong>
+                <span th:text="${p.cliente.nombreCompleto}"></span>
+            </p>
+
+            <p>
+                <strong>Fecha:</strong>
+                <span th:text="${p.fecha}"></span>
+            </p>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Presentación</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="d : ${p.detalles}">
+
+                            <td th:text="${d.producto.nombre}"></td>
+                            <td th:text="${d.producto.presentacion}"></td>
+                            <td th:text="${d.cantidad}"></td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <form th:action="@{/bodega/preparar}"
+                  method="post">
+
+                <input type="hidden" name="idPedido"
+                       th:value="${p.idPedido}">
+
+                <button type="submit"
+                        class="btn btn-success"
+                        onclick="return confirm('¿El pedido está preparado?');">
+
+                    Marcar como listo para despacho
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

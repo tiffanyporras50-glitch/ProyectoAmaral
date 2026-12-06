@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2 class="mb-4">Mis pedidos</h2>
+
+    <div th:if="${#lists.isEmpty(pedidos)}"
+         class="alert alert-info">
+        No tiene pedidos registrados.
+    </div>
+
+    <div th:each="p : ${pedidos}"
+         class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Pedido #<span th:text="${p.idPedido}"></span>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Fecha:</strong>
+                <span th:text="${p.fecha}"></span>
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+
+                <span class="badge"
+                      th:classappend="${'text-bg-' + p.estado.color}"
+                      th:text="#{${'pedido.estado.' + p.estado.name()}}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Forma de entrega:</strong>
+                <span th:text="${p.formaEntrega}"></span>
+            </p>
+
+            <div class="table-responsive">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="d : ${p.detalles}">
+                            <td th:text="${d.producto.nombre}"></td>
+                            <td th:text="${d.cantidad}"></td>
+                            <td th:text="${d.precioUnitario}"></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h5 class="text-success text-end">
+
+                Total: ₡<span th:text="${p.total}"></span>
+
+            </h5>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

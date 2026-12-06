@@ -77,6 +77,12 @@ public class SecurityConfig {
                         "/inventario/**"
                 ).hasRole("BODEGUERO")
 
+                .requestMatchers("/cliente/**")
+                    .hasRole("CLIENTE")
+
+                .requestMatchers("/bodega/**")
+                    .hasRole("BODEGUERO")
+
                 .anyRequest().authenticated()
         )
 
