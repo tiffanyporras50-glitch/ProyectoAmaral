@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2 class="mb-4">Registrar pedido</h2>
+
+    <div th:if="${todoOk}" th:text="${todoOk}"
+         class="alert alert-success"></div>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <form th:action="@{/vendedor/guardar}" method="post">
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-primary text-white">
+                Información del pedido
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Cliente</label>
+
+                        <select name="idCliente"
+                                class="form-select" required>
+
+                            <option value="">
+                                Seleccione un cliente
+                            </option>
+
+                            <option th:each="c : ${clientes}"
+                                    th:value="${c.idUsuario}"
+                                    th:text="${c.nombreComercio != null ? c.nombreComercio : c.nombre}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">
+                            Método de pago
+                        </label>
+
+                        <select name="metodoPago"
+                                class="form-select" required>
+
+                            <option value="EFECTIVO">Efectivo</option>
+                            <option value="TRANSFERENCIA">Transferencia</option>
+                            <option value="SINPE">SINPE</option>
+                            <option value="CREDITO">Crédito</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">
+                            Forma de entrega
+                        </label>
+
+                        <select name="formaEntrega"
+                                class="form-select" required>
+
+                            <option value="ENVIO">Envío</option>
+                            <option value="RETIRO">Retiro</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-primary text-white">
+                Seleccionar productos
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Producto</th>
+                            <th>Presentación</th>
+                            <th>Precio</th>
+                            <th>Disponibles</th>
+                            <th>Cantidad</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="p : ${productos}">
+
+                            <td th:text="${p.nombre}"></td>
+
+                            <td th:text="${p.presentacion}"></td>
+
+                            <td th:text="'₡' + ${p.precio}"></td>
+
+                            <td th:text="${p.existencias}"></td>
+
+                            <td>
+
+                                <input type="hidden"
+                                       name="idProducto"
+                                       th:value="${p.idProducto}">
+
+                                <input type="number"
+                                       name="cantidad"
+                                       value="0"
+                                       min="0"
+                                       th:max="${p.existencias}"
+                                       class="form-control"
+                                       required>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p class="text-muted">
+                    Indique la cantidad de los productos
+                    que desea incluir en el pedido.
+                </p>
+
+                <p class="text-muted">
+                    El total incluye el IVA correspondiente.
+                </p>
+
+                <button type="submit"
+                        class="btn btn-success"
+                        th:disabled="${#lists.isEmpty(productos) or #lists.isEmpty(clientes)}">
+
+                    Registrar pedido
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

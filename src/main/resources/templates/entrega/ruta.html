@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2>Mi ruta de entregas</h2>
+
+    <p class="text-muted mb-4">
+        Fecha: <span th:text="${hoy}"></span>
+    </p>
+
+    <div th:if="${todoOk}" th:text="${todoOk}"
+         class="alert alert-success"></div>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <div th:if="${#lists.isEmpty(entregas)}"
+         class="alert alert-info">
+
+        No tiene entregas asignadas para hoy.
+
+    </div>
+
+    <div th:each="e : ${entregas}"
+         class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            Pedido #<span th:text="${e.pedido.idPedido}"></span>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Cliente:</strong>
+                        <span th:text="${e.pedido.cliente.nombreCompleto}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Comercio:</strong>
+                        <span th:text="${e.pedido.cliente.nombreComercio}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Dirección:</strong>
+                        <span th:text="${e.pedido.cliente.direccion}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Teléfono:</strong>
+                        <span th:text="${e.pedido.cliente.telefono}"></span>
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Estado del pedido:</strong>
+                        <span th:text="#{${'pedido.estado.' + e.pedido.estado.name()}}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        ₡<span th:text="${e.pedido.total}"></span>
+                    </p>
+
+                    <p th:if="${e.resultado != null}">
+                        <strong>Resultado:</strong>
+                        <span th:text="${e.resultado}"></span>
+                    </p>
+
+                    <p th:if="${e.motivo != null}">
+                        <strong>Motivo:</strong>
+                        <span th:text="${e.motivo}"></span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <form th:if="${e.resultado == null and e.pedido.estado.name() == 'LISTO_DESPACHO'}"
+                  th:action="@{/chofer/confirmar}"
+                  method="post">
+
+                <input type="hidden"
+                       name="idEntrega"
+                       th:value="${e.idEntrega}">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Resultado de entrega
+                    </label>
+
+                    <select name="resultado"
+                            class="form-select" required>
+
+                        <option value="ENTREGADO">
+                            Entregado
+                        </option>
+
+                        <option value="NO_ENTREGADO">
+                            No entregado
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Motivo de no entrega
+                    </label>
+
+                    <textarea name="motivo"
+                              maxlength="200"
+                              rows="2"
+                              class="form-control"></textarea>
+
+                    <small class="text-muted">
+                        Obligatorio si no se realizó la entrega.
+                    </small>
+
+                </div>
+
+                <button class="btn btn-success" type="submit">
+                    Confirmar resultado
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

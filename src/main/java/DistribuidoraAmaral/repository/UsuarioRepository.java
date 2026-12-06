@@ -23,4 +23,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
             nativeQuery = true)
     long contarReferencias(@Param("id") Integer id);
 
+
+    java.util.List<Usuario>
+            findDistinctByActivoTrueAndRolesNombreOrderByNombreAsc(
+                    String nombre);
+
 }

@@ -67,6 +67,31 @@
                                 </a>
                             </li>
 
+                            
+
+                            
+
+                            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a class="nav-link" th:href="@{/rutas/listado}">
+                                    <i class="fa-solid fa-truck"></i>
+                                    Asignar rutas
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('CHOFER')">
+                                <a class="nav-link" th:href="@{/chofer/ruta}">
+                                    <i class="fa-solid fa-route"></i>
+                                    Mi ruta
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('VENDEDOR')">
+                                <a class="nav-link" th:href="@{/vendedor/pedido}">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    Registrar pedido
+                                </a>
+                            </li>
+
                             <li class="nav-item" sec:authorize="isAnonymous()">
                                 <a class="nav-link" th:href="@{/login}">
                                     <i class="fa-solid fa-user"></i>

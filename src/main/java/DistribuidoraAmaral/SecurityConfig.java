@@ -83,6 +83,19 @@ public class SecurityConfig {
                 .requestMatchers("/bodega/**")
                     .hasRole("BODEGUERO")
 
+                
+
+                
+
+                .requestMatchers("/rutas", "/rutas/**")
+                    .hasRole("ADMIN")
+
+                .requestMatchers("/chofer", "/chofer/**")
+                    .hasRole("CHOFER")
+
+                .requestMatchers("/vendedor", "/vendedor/**")
+                    .hasRole("VENDEDOR")
+
                 .anyRequest().authenticated()
         )
 

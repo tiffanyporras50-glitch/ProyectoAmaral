@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2 class="mb-4">Asignación de rutas de entrega</h2>
+
+    <div th:if="${todoOk}" th:text="${todoOk}"
+         class="alert alert-success"></div>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Asignar pedido
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/rutas/asignar}" method="post">
+
+                <div class="row">
+
+                    <div class="col-md-5 mb-3">
+
+                        <label class="form-label">Pedido</label>
+
+                        <select name="idPedido"
+                                class="form-select" required>
+
+                            <option value="">Seleccione un pedido</option>
+
+                            <option th:each="p : ${pedidos}"
+                                    th:value="${p.idPedido}"
+                                    th:text="${'#' + p.idPedido + ' - ' + p.cliente.nombreCompleto}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">Chofer</label>
+
+                        <select name="idChofer"
+                                class="form-select" required>
+
+                            <option value="">Seleccione un chofer</option>
+
+                            <option th:each="c : ${choferes}"
+                                    th:value="${c.idUsuario}"
+                                    th:text="${c.nombre + ' ' + (c.apellidos == null ? '' : c.apellidos)}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">Fecha de entrega</label>
+
+                        <input type="date" name="fecha"
+                               class="form-control"
+                               th:value="${hoy}"
+                               th:min="${hoy}" required>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-success" type="submit">
+                    Asignar pedido
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            Entregas asignadas
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Chofer</th>
+                        <th>Fecha</th>
+                        <th>Estado del pedido</th>
+                        <th>Resultado de entrega</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="e : ${entregas}">
+
+                        <td th:text="${e.pedido.idPedido}"></td>
+
+                        <td th:text="${e.pedido.cliente.nombreCompleto}"></td>
+
+                        <td th:text="${e.chofer.nombre}"></td>
+
+                        <td th:text="${e.fechaEntrega}"></td>
+
+                        <td th:text="#{${'pedido.estado.' + e.pedido.estado.name()}}"></td>
+
+                        <td th:text="${e.resultado == null ? 'Pendiente de registro' : e.resultado}"></td>
+
+                        <td th:text="${e.motivo}"></td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(entregas)}">
+
+                        <td colspan="7" class="text-center">
+                            No hay entregas asignadas.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
