@@ -3,6 +3,8 @@ package DistribuidoraAmaral.domain;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Entity
@@ -50,4 +52,15 @@ public class Usuario {
 
     @Column(nullable = false)
     private boolean activo = true;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "usuario_rol",
+        joinColumns = @JoinColumn(name = "id_usuario"),
+        inverseJoinColumns = @JoinColumn(name = "id_rol")
+    )
+    private List<Rol> roles = new ArrayList<>();
+
+    @Transient
+    private Integer idRol;
 }

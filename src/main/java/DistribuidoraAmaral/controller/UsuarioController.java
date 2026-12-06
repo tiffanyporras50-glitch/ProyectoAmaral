@@ -1,6 +1,8 @@
 package DistribuidoraAmaral.controller;
 
 import DistribuidoraAmaral.domain.Usuario;
+import DistribuidoraAmaral.domain.Rol;
+import java.util.List;
 import DistribuidoraAmaral.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.beans.BeanUtils;
@@ -29,13 +31,18 @@ public class UsuarioController {
         binder.setAllowedFields(
                 "username", "password", "nombre", "apellidos",
                 "nombreComercio", "correo", "telefono",
-                "direccion", "activo");
+                "direccion", "activo", "idRol");
     }
 
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("usuarios", usuarioService.listar());
         return "usuario/listado";
+    }
+
+    @ModelAttribute("rolesDisponibles")
+    public List<Rol> rolesDisponibles() {
+        return usuarioService.listarRoles();
     }
 
     @GetMapping("/nuevo")
@@ -54,6 +61,11 @@ public class UsuarioController {
     public String editar(@PathVariable("id") Integer id, Model model) {
         Usuario formulario = new Usuario();
         BeanUtils.copyProperties(obtener(id), formulario, "password");
+
+        if (!formulario.getRoles().isEmpty()) {
+            formulario.setIdRol(
+                    formulario.getRoles().get(0).getIdRol());
+        }
         model.addAttribute("usuario", formulario);
         return "usuario/formulario";
     }
@@ -103,6 +115,35 @@ public class UsuarioController {
 
         mensajes.addFlashAttribute("mensaje",
                 "Usuario guardado correctamente");
+        return "redirect:/usuarios";
+    }
+
+    @PostMapping("/{id}/eliminar")
+    public String eliminar(
+            @PathVariable("id") Integer id,
+            java.security.Principal principal,
+            RedirectAttributes mensajes) {
+
+        Usuario usuario = obtener(id);
+
+        if (usuario.getUsername().equals(principal.getName())) {
+            mensajes.addFlashAttribute("error",
+                    "No puede eliminar su propia cuenta.");
+            return "redirect:/usuarios";
+        }
+
+        try {
+            boolean eliminado = usuarioService.eliminar(id);
+
+            mensajes.addFlashAttribute("mensaje", eliminado
+                    ? "Usuario eliminado correctamente"
+                    : "Usuario desactivado para conservar su historial");
+
+        } catch (DataIntegrityViolationException ex) {
+            mensajes.addFlashAttribute("error",
+                    "No se pudo eliminar el usuario.");
+        }
+
         return "redirect:/usuarios";
     }
 

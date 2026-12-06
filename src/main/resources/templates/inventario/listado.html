@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-4">
+
+    <h2 class="mb-4">Gestión de inventario</h2>
+
+    <div th:if="${todoOk}" th:text="${todoOk}"
+         class="alert alert-success"></div>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Registrar movimiento
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/inventario/guardar}" method="post">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Producto</label>
+
+                        <select name="idProducto"
+                                class="form-select" required>
+
+                            <option value="">
+                                Seleccione un producto
+                            </option>
+
+                            <option th:each="p : ${productos}"
+                                    th:value="${p.idProducto}"
+                                    th:text="${p.nombre + ' - Existencias: ' + p.existencias}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">Movimiento</label>
+
+                        <select name="tipo"
+                                class="form-select" required>
+
+                            <option value="ENTRADA">Entrada</option>
+                            <option value="SALIDA">Salida</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label">Cantidad</label>
+
+                        <input type="number"
+                               name="cantidad"
+                               min="1"
+                               class="form-control" required>
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">Observación</label>
+
+                        <textarea name="observacion"
+                                  class="form-control"
+                                  maxlength="255"
+                                  rows="2"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Registrar movimiento
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Existencias actuales
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Existencias</th>
+                        <th>Disponibilidad</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="p : ${productos}">
+
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.categoria.descripcion}"></td>
+                        <td th:text="${p.existencias}"></td>
+
+                        <td>
+                            <span th:if="${p.existencias > 0}"
+                                  class="badge bg-success">
+                                Disponible
+                            </span>
+
+                            <span th:if="${p.existencias == 0}"
+                                  class="badge bg-danger">
+                                Agotado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            Historial de movimientos
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto</th>
+                        <th>Movimiento</th>
+                        <th>Cantidad</th>
+                        <th>Usuario</th>
+                        <th>Observación</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="m : ${movimientos}">
+
+                        <td th:text="${m.fecha}"></td>
+                        <td th:text="${m.producto.nombre}"></td>
+                        <td th:text="${m.tipo}"></td>
+                        <td th:text="${m.cantidad}"></td>
+                        <td th:text="${m.usuario.username}"></td>
+                        <td th:text="${m.observacion}"></td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(movimientos)}">
+                        <td colspan="6" class="text-center">
+                            No hay movimientos registrados.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

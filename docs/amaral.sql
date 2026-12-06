@@ -137,20 +137,19 @@ CREATE TABLE entrega (
 
 /* =====================================================================
    3. DATOS DE PRUEBA (ficticios)
-   Las contraseñas están en texto plano temporalmente; cuando veamos
-   Spring Security en clase se cambian por la versión encriptada.
+   Las contraseñas de prueba se almacenan mediante BCrypt.
    ===================================================================== */
 
 INSERT INTO rol (nombre) VALUES
  ('ADMIN'), ('CLIENTE'), ('VENDEDOR'), ('BODEGUERO'), ('CHOFER');
 
 INSERT INTO usuario (username, password, nombre, apellidos, nombre_comercio, correo, telefono, direccion) VALUES
- ('admin',      'Amaral123', 'Laura',   'Mora Quesada',    NULL,                     'admin@amaral.test',      '2710-0001', 'Oficinas centrales, Guácimo, Limón'),
- ('superpinar', 'Amaral123', 'Carlos',  'Rodríguez Solís', 'Supermercado El Pinar',  'pinar@cliente.test',     '2716-1122', '200 m norte del parque, Guácimo, Limón'),
- ('minisuper',  'Amaral123', 'Ana',     'Vargas Brenes',   'Minisúper La Esquina',   'esquina@cliente.test',   '2754-3344', 'Frente a la escuela, Sixaola, Limón'),
- ('vendedor1',  'Amaral123', 'Diego',   'Castro Arias',    NULL,                     'diego@amaral.test',      '8800-1001', NULL),
- ('bodega1',    'Amaral123', 'Marco',   'Jiménez Rojas',   NULL,                     'bodega@amaral.test',     '8800-1002', NULL),
- ('chofer1',    'Amaral123', 'Andrés',  'Picado León',     NULL,                     'chofer@amaral.test',     '8800-1003', NULL);
+ ('admin',      '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Laura',   'Mora Quesada',    NULL,                     'admin@amaral.test',      '2710-0001', 'Oficinas centrales, Guácimo, Limón'),
+ ('superpinar', '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Carlos',  'Rodríguez Solís', 'Supermercado El Pinar',  'pinar@cliente.test',     '2716-1122', '200 m norte del parque, Guácimo, Limón'),
+ ('minisuper',  '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Ana',     'Vargas Brenes',   'Minisúper La Esquina',   'esquina@cliente.test',   '2754-3344', 'Frente a la escuela, Sixaola, Limón'),
+ ('vendedor1',  '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Diego',   'Castro Arias',    NULL,                     'diego@amaral.test',      '8800-1001', NULL),
+ ('bodega1',    '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Marco',   'Jiménez Rojas',   NULL,                     'bodega@amaral.test',     '8800-1002', NULL),
+ ('chofer1',    '$2y$10$.5a7AtgyFy9VKjqzTyxwG.FFzYkIVW5J4jbhp3BGgHG/wSz/AX/Gy', 'Andrés',  'Picado León',     NULL,                     'chofer@amaral.test',     '8800-1003', NULL);
 
 INSERT INTO usuario_rol (id_usuario, id_rol) VALUES
  (1,1), (2,2), (3,2), (4,3), (5,4), (6,5);

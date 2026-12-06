@@ -1,6 +1,8 @@
 package DistribuidoraAmaral.service;
 
 import DistribuidoraAmaral.domain.Usuario;
+import DistribuidoraAmaral.domain.Rol;
+import DistribuidoraAmaral.repository.RolRepository;
 import DistribuidoraAmaral.repository.UsuarioRepository;
 import java.util.List;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -12,11 +14,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final RolRepository rolRepository;
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository,
+            RolRepository rolRepository) {
         this.usuarioRepository = usuarioRepository;
+        this.rolRepository = rolRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Rol> listarRoles() {
+        return rolRepository.findAll();
     }
 
     @Transactional(readOnly = true)
@@ -89,7 +99,36 @@ public class UsuarioService {
             usuario.setPassword(passwordEncoder.encode(password));
         }
 
+        if (datos.getIdRol() == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar un rol");
+        }
+
+        Rol rol = rolRepository.findById(datos.getIdRol())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "El rol seleccionado no existe"));
+
+        usuario.getRoles().clear();
+        usuario.getRoles().add(rol);
+
         usuarioRepository.save(usuario);
+    }
+
+
+    public boolean eliminar(Integer id) {
+
+        Usuario usuario = buscar(id);
+
+        long referencias = usuarioRepository.contarReferencias(id);
+
+        if (referencias > 0) {
+            usuario.setActivo(false);
+            usuarioRepository.save(usuario);
+            return false;
+        }
+
+        usuarioRepository.delete(usuario);
+        return true;
     }
 
     public void desactivar(Integer id) {

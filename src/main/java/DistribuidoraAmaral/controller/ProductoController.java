@@ -6,6 +6,8 @@ import DistribuidoraAmaral.service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -56,9 +58,22 @@ public class ProductoController {
     }
 
     @PostMapping("/eliminar/{idProducto}")
-    public String eliminar(@PathVariable Integer idProducto) {
+    public String eliminar(@PathVariable Integer idProducto,
+            RedirectAttributes mensajes) {
+
         if (productoService.getProducto(idProducto) != null) {
-            productoService.delete(idProducto);
+            try {
+                productoService.delete(idProducto);
+
+                mensajes.addFlashAttribute("todoOk",
+                        productoService.getProducto(idProducto) == null
+                        ? "Producto eliminado correctamente"
+                        : "Producto desactivado para conservar su historial");
+
+            } catch (DataIntegrityViolationException ex) {
+                mensajes.addFlashAttribute("error",
+                        "No se pudo eliminar el producto.");
+            }
         }
 
         return "redirect:/producto/listado";
