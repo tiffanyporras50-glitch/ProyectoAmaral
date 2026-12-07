@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head th:replace="~{general/fragmentos :: head}"/>
     <body>
         <!-- Fragmento 1: caja de búsqueda por nombre o marca -->
@@ -75,6 +76,17 @@
                                 [[#{catalogo.disponible}]]</span>
                             <span th:unless="${p.existencias > 0}" class="badge text-bg-danger">
                                 [[#{catalogo.agotado}]]</span>
+                        </div>
+                        <!-- Agregar al carrito (HU 13): solo para clientes, se envía con AJAX -->
+                        <div class="card-footer bg-white border-0 pt-0" sec:authorize="hasRole('CLIENTE')">
+                            <form th:action="@{/carrito/agregar}" method="post">
+                                <input type="hidden" name="idProducto" th:value="${p.idProducto}"/>
+                                <button type="button" class="btn btn-success btn-sm w-100"
+                                        th:disabled="${p.existencias == 0}"
+                                        onclick="addCart(this.form)">
+                                    <i class="fa-solid fa-cart-plus"></i> [[#{carrito.agregar}]]
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>

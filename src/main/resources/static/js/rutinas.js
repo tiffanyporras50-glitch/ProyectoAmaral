@@ -33,3 +33,34 @@ document.addEventListener('DOMContentLoaded', function () {
 setTimeout(() => {
     document.querySelectorAll('.toast').forEach(t => t.classList.remove('show'));
 }, 4000);
+
+/**
+ * Agrega un producto al carrito (cantidad 1) sin recargar la página (guía semana 12).
+ * @param {HTMLFormElement} formulario - El form que contiene el idProducto.
+ */
+function addCart(formulario) {
+    var idProducto = $(formulario).find('input[name="idProducto"]').val();
+    var ruta = $(formulario).attr('action') || '/carrito/agregar';
+
+    // Seguridad: token CSRF que exige Spring Security en los POST
+    var csrfToken = $("meta[name='_csrf']").attr("content");
+    var csrfHeader = $("meta[name='_csrf_header']").attr("content");
+
+    $.ajax({
+        url: ruta,
+        type: 'POST',
+        data: {idProducto: idProducto},
+        beforeSend: function (xhr) {
+            if (csrfHeader && csrfToken) {
+                xhr.setRequestHeader(csrfHeader, csrfToken);
+            }
+        },
+        success: function (response) {
+            // Actualiza el botón del carrito en el menú
+            $("#resultBlock").html(response);
+        },
+        error: function (xhr) {
+            alert("Error al agregar el producto: " + (xhr.responseText || 'Error en la conexión.'));
+        }
+    });
+}
