@@ -90,3 +90,16 @@ body {
 h2, h3 {
     color: var(--verde-oscuro);
 }
+
+/* ===== Carrito (guía semana 12): impresión de la confirmación del pedido ===== */
+@media print {
+    thead {
+        display: table-header-group;
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    .d-print-none, .navbar, header, footer {
+        display: none !important;
+    }
+}

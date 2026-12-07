@@ -11,8 +11,12 @@
         <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
         <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
         <link th:href="@{/css/estilos.css}" rel="stylesheet"/>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
         <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
         <script th:src="@{/js/rutinas.js}"></script>
+        <!-- Token CSRF para las peticiones AJAX del carrito (guía semana 12) -->
+        <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}"/>
+        <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}"/>
     </head>
 
     <body>
@@ -58,6 +62,11 @@
                                     <i class="fa-solid fa-clipboard-list"></i>
                                     Mis pedidos
                                 </a>
+                            </li>
+
+                            <!-- Botón del carrito de compras (solo clientes) -->
+                            <li class="nav-item px-2 d-flex align-items-center" sec:authorize="hasRole('CLIENTE')">
+                                <div id="resultBlock" th:insert="~{carrito/fragmentos :: verCarrito}"></div>
                             </li>
 
                             <li class="nav-item" sec:authorize="hasRole('BODEGUERO')">
