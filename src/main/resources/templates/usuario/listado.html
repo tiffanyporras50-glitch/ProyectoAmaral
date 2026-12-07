@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-4">
+    <h1>Usuarios</h1>
+
+    <div th:if="${error}" th:text="${error}"
+         class="alert alert-danger"></div>
+
+    <div th:if="${mensaje}" th:text="${mensaje}"
+         class="alert alert-success" role="status"></div>
+
+    <a th:href="@{/usuarios/nuevo}" class="btn btn-primary mb-3">
+        Registrar usuario
+    </a>
+    <a th:href="@{/}" class="btn btn-outline-secondary mb-3">
+        Inicio
+    </a>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(usuarios)}">
+                <td colspan="6">No hay usuarios registrados.</td>
+            </tr>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.username}"></td>
+                <td>
+                    <span th:text="${usuario.nombre}"></span>
+                    <span th:text="${usuario.apellidos}"></span>
+                </td>
+                <td th:text="${usuario.correo}"></td>
+                <td>
+                    <span th:each="rol : ${usuario.roles}"
+                          th:text="${rol.nombre}"
+                          class="badge bg-success me-1"></span>
+                </td>
+                <td th:text="${usuario.activo ? 'Activo' : 'Inactivo'}"></td>
+                <td>
+                    <a th:href="@{/usuarios/{id}(id=${usuario.idUsuario})}"
+                       class="btn btn-info btn-sm">Ver</a>
+
+                    <a th:href="@{/usuarios/{id}/editar(id=${usuario.idUsuario})}"
+                       class="btn btn-warning btn-sm">Editar</a>
+
+                    <form th:action="@{/usuarios/{id}/eliminar(id=${usuario.idUsuario})}"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('¿Deseas eliminar este usuario?');">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head th:replace="~{general/fragmentos :: head}"/>
     <body>
         <header th:replace="~{general/fragmentos :: header}"/>
@@ -33,7 +34,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" sec:authorize="hasRole('ADMIN')">
                     <div class="card h-100 text-center shadow-sm">
                         <div class="card-body">
                             <i class="fa-solid fa-clipboard-list fa-3x text-success mb-3"></i>
@@ -43,7 +44,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" sec:authorize="hasRole('ADMIN')">
                     <div class="card h-100 text-center shadow-sm">
                         <div class="card-body">
                             <i class="fa-solid fa-boxes-stacked fa-3x text-success mb-3"></i>

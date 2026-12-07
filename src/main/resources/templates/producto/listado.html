@@ -7,6 +7,12 @@
 
         <div class="container mt-5">
 
+            <div th:if="${todoOk}" th:text="${todoOk}"
+                 class="alert alert-success"></div>
+
+            <div th:if="${error}" th:text="${error}"
+                 class="alert alert-danger"></div>
+
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2>Administración de productos</h2>
 
@@ -28,6 +34,7 @@
                                     <th>Categoría</th>
                                     <th>Precio</th>
                                     <th>Existencias</th>
+                                    <th>Estado</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -40,6 +47,13 @@
                                     <td th:text="${producto.categoria.descripcion}"></td>
                                     <td th:text="${producto.precio}"></td>
                                     <td th:text="${producto.existencias}"></td>
+
+                                    <td>
+                                        <span th:if="${producto.activo}"
+                                              class="badge bg-success">Activo</span>
+                                        <span th:unless="${producto.activo}"
+                                              class="badge bg-secondary">Inactivo</span>
+                                    </td>
 
                                     <td>
                                         <a class="btn btn-warning btn-sm"
@@ -60,7 +74,7 @@
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(productos)}">
-                                    <td colspan="7" class="text-center">
+                                    <td colspan="8" class="text-center">
                                         No hay productos registrados.
                                     </td>
                                 </tr>

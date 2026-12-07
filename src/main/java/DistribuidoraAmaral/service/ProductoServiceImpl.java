@@ -13,6 +13,7 @@ public class ProductoServiceImpl implements ProductoService {
     @Autowired
     private ProductoRepository productoRepository;
 
+
     @Override
     @Transactional(readOnly = true)
     public List<Producto> getProductos() {
@@ -35,6 +36,19 @@ public class ProductoServiceImpl implements ProductoService {
     @Override
     @Transactional
     public void delete(Integer idProducto) {
-        productoRepository.deleteById(idProducto);
+        Producto producto = getProducto(idProducto);
+
+        if (producto == null) {
+            return;
+        }
+
+        long referencias = productoRepository.contarReferencias(idProducto);
+
+        if (referencias > 0) {
+            producto.setActivo(false);
+            productoRepository.save(producto);
+        } else {
+            productoRepository.delete(producto);
+        }
     }
 }

@@ -2,6 +2,8 @@ package DistribuidoraAmaral.repository;
 
 import DistribuidoraAmaral.domain.Producto;
 import java.util.List;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductoRepository
@@ -20,4 +22,13 @@ public interface ProductoRepository
     public List<Producto> findByCategoriaIdCategoriaOrderByNombreAsc(Integer idCategoria);
 
     public long countByCategoriaIdCategoria(Integer idCategoria);
+
+    @Query(value = "SELECT "
+            + "(SELECT COUNT(*) FROM detalle_pedido "
+            + "WHERE id_producto = :id) + "
+            + "(SELECT COUNT(*) FROM movimiento_inventario "
+            + "WHERE id_producto = :id)",
+            nativeQuery = true)
+    long contarReferencias(@Param("id") Integer id);
+
 }

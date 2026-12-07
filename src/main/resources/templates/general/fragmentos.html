@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
     <!-- Fragmento #1: head con Bootstrap y Font Awesome por WebJars (como en clase) -->
     <head th:fragment="head">
@@ -30,21 +31,86 @@
                                     <i class="fa-solid fa-house"></i> [[#{plantilla.inicio}]]</a></li>
                             <li class="nav-item px-2"><a class="nav-link" th:href="@{/catalogo}">
                                     <i class="fa-solid fa-store"></i> [[#{plantilla.catalogo}]]</a></li>
-                            <li class="nav-item px-2"><a class="nav-link" th:href="@{/pedido/listado}">
+                            <li class="nav-item px-2" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/pedido/listado}">
                                     <i class="fa-solid fa-clipboard-list"></i> [[#{plantilla.pedidos}]]</a></li>
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
                                 <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
                                     <i class="fa-solid fa-gear"></i> [[#{plantilla.admin}]]</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a></li>
                                     <li><a class="dropdown-item" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a></li>
-                                    <li><a class="dropdown-item" th:href="@{/inventario/listado}">[[#{plantilla.inventario}]]</a></li>
                                     <li><hr class="dropdown-divider"/></li>
-                                    <li><a class="dropdown-item" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>
+                                    <li><a class="dropdown-item" th:href="@{/usuarios}">[[#{plantilla.usuarios}]]</a></li>
                                 </ul>
                             </li>
                         </ul>
                         <ul class="navbar-nav">
+
+                            <li class="nav-item" sec:authorize="hasRole('BODEGUERO')">
+                                <a class="nav-link" th:href="@{/inventario/listado}">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    [[#{plantilla.inventario}]]
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                                <a class="nav-link" th:href="@{/cliente/pedidos}">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                    Mis pedidos
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('BODEGUERO')">
+                                <a class="nav-link" th:href="@{/bodega/pedidos}">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    Preparar pedidos
+                                </a>
+                            </li>
+
+                            
+
+                            
+
+                            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a class="nav-link" th:href="@{/rutas/listado}">
+                                    <i class="fa-solid fa-truck"></i>
+                                    Asignar rutas
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('CHOFER')">
+                                <a class="nav-link" th:href="@{/chofer/ruta}">
+                                    <i class="fa-solid fa-route"></i>
+                                    Mi ruta
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('VENDEDOR')">
+                                <a class="nav-link" th:href="@{/vendedor/pedido}">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    Registrar pedido
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="isAnonymous()">
+                                <a class="nav-link" th:href="@{/login}">
+                                    <i class="fa-solid fa-user"></i>
+                                    Iniciar sesión
+                                </a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="isAuthenticated()">
+                                <span class="nav-link" sec:authentication="name"></span>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="isAuthenticated()">
+                                <form th:action="@{/logout}" method="post">
+                                    <button class="btn btn-outline-light" type="submit">
+                                        Cerrar sesión
+                                    </button>
+                                </form>
+                            </li>
+
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
                                     <i class="fa-solid fa-language"></i> [[#{plantilla.idioma}]]</a>

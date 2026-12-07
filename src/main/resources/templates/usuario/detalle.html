@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container py-4">
+    <h1>Detalle del usuario</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">Identificador</dt>
+        <dd class="col-sm-9" th:text="${usuario.idUsuario}"></dd>
+
+        <dt class="col-sm-3">Usuario</dt>
+        <dd class="col-sm-9" th:text="${usuario.username}"></dd>
+
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9" th:text="${usuario.nombre}"></dd>
+
+        <dt class="col-sm-3">Apellidos</dt>
+        <dd class="col-sm-9" th:text="${usuario.apellidos}"></dd>
+
+        <dt class="col-sm-3">Comercio</dt>
+        <dd class="col-sm-9" th:text="${usuario.nombreComercio}"></dd>
+
+        <dt class="col-sm-3">Correo</dt>
+        <dd class="col-sm-9" th:text="${usuario.correo}"></dd>
+
+        <dt class="col-sm-3">Teléfono</dt>
+        <dd class="col-sm-9" th:text="${usuario.telefono}"></dd>
+
+        <dt class="col-sm-3">Dirección</dt>
+        <dd class="col-sm-9" th:text="${usuario.direccion}"></dd>
+
+        <dt class="col-sm-3">Rol</dt>
+        <dd class="col-sm-9">
+            <span th:each="rol : ${usuario.roles}"
+                  th:text="${rol.nombre}"
+                  class="badge bg-success me-1"></span>
+        </dd>
+
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9"
+            th:text="${usuario.activo ? 'Activo' : 'Inactivo'}"></dd>
+    </dl>
+
+    <a th:href="@{/usuarios/{id}/editar(id=${usuario.idUsuario})}"
+       class="btn btn-warning">Editar</a>
+    <a th:href="@{/usuarios}" class="btn btn-secondary">Volver</a>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>
