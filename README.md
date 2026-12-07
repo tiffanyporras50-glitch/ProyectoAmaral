@@ -12,26 +12,6 @@ Esta aplicación web permite:
 - que bodega prepare los pedidos;
 - que los choferes confirmen las entregas de su ruta.
 
-## Tecnologías
-- Java 21 + Spring Boot 4.0.6 (Maven, NetBeans)
-- Thymeleaf (plantillas, fragmentos e internacionalización)
-- Bootstrap 5.3 y Font Awesome por WebJars
-- Spring Data JPA / Hibernate + MySQL 8
-- Firebase Storage para las imágenes de los productos
-
-## Estructura del proyecto (MVC)
-```
-src/main/java/DistribuidoraAmaral/
- ├── domain/        Entidades JPA
- ├── repository/    Interfaces JpaRepository
- ├── service/       Lógica de negocio (@Service)
- ├── controller/    Controladores (@Controller)
-src/main/resources/
- ├── templates/     Vistas Thymeleaf (general/plantilla.html + carpeta por módulo)
- ├── static/        CSS, JS
- ├── messages*.properties   Archivos de idioma
-docs/amaral.sql     Script de la base de datos
-```
 
 ## Cómo ejecutar
 1. Abrir **MySQL Workbench** con el usuario root y ejecutar completo el archivo `docs/amaral.sql`.
@@ -59,18 +39,6 @@ docs/amaral.sql     Script de la base de datos
 | bodega1 | Bodeguero | Amaral123 |
 | chofer1 | Chofer | Amaral123 |
 
-## Forma de trabajo en GitHub
-- `main` es la versión estable. Nadie trabaja directo en `main`.
-- Cada funcionalidad se hace en su propia rama, por ejemplo `feature/estructura-base` o `feature/catalogo`.
-- Al terminar, se abre un **Pull Request** hacia `main` y **otro integrante lo revisa** antes de aceptarlo.
-- Antes de empezar a trabajar, hacer `git pull` en `main`.
-
-## Estado del avance
-| Avance | Estado |
-|---|---|
-| 1 – Historias de usuario y prototipo | ✅ Entregado |
-| 2 – Implementación del 50% | 🚧 En progreso: estructura base y script de base de datos listos |
-
 ### Módulos implementados en el Avance 2
 | Módulo | Ruta | Estado |
 |---|---|---|
@@ -97,9 +65,3 @@ Para CANCELADO y NO_ENTREGADO se pide un motivo, que se agrega a la observación
 No se permiten nombres duplicados ni vacíos. Si la categoría tiene productos no se borra: se desactiva
 y deja de aparecer en los filtros del catálogo (se puede reactivar al editarla).
 
-## Pruebas automáticas
-```
-mvn test
-```
-Las pruebas usan una base **H2 en memoria** (`src/test/resources/application.properties`), por lo que
-no necesitan MySQL ni modifican la base `amaral`. En NetBeans: clic derecho al proyecto → *Test*.
