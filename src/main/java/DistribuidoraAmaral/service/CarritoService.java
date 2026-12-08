@@ -158,11 +158,22 @@ public class CarritoService {
     public Pedido realizarPedido(List<Item> carrito, String username,
             String metodoPago, String formaEntrega, String observacion) {
 
+        if (metodoPago == null || !METODOS_PAGO.contains(metodoPago)) {
+            throw new IllegalArgumentException("Seleccione un método de pago válido.");
+        }
+        return guardarPedido(carrito, username, metodoPago, formaEntrega, observacion, EstadoPedido.RECIBIDO);
+    }
+
+    @Transactional
+    public Pedido crearPedidoPendiente(List<Item> carrito, String username,
+            String formaEntrega, String observacion) {
+        return guardarPedido(carrito, username, "PAYPAL", formaEntrega, observacion, EstadoPedido.PENDIENTE_PAGO);
+    }
+
+    private Pedido guardarPedido(List<Item> carrito, String username, String metodoPago,
+            String formaEntrega, String observacion, EstadoPedido estado) {
         if (carrito == null || carrito.isEmpty()) {
             throw new RuntimeException("El carrito está vacío.");
-        }
-        if (!METODOS_PAGO.contains(metodoPago)) {
-            throw new RuntimeException("Seleccione un método de pago válido.");
         }
         if (!FORMAS_ENTREGA.contains(formaEntrega)) {
             throw new RuntimeException("Seleccione una forma de entrega válida.");
@@ -179,10 +190,10 @@ public class CarritoService {
         Cliente cliente = clienteRepository.findById(usuario.getIdUsuario())
                 .orElseThrow(() -> new RuntimeException("Cliente no encontrado."));
 
-        // 2. Crear el pedido en estado RECIBIDO
+        // 2. Crear el pedido con su estado inicial
         Pedido pedido = new Pedido();
         pedido.setCliente(cliente);
-        pedido.setEstado(EstadoPedido.RECIBIDO);
+        pedido.setEstado(estado);
         pedido.setMetodoPago(metodoPago);
         pedido.setFormaEntrega(formaEntrega);
         pedido.setSubtotal(subtotal);

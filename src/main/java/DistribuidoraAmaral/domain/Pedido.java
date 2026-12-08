@@ -59,6 +59,15 @@ public class Pedido {
     @Column(name = "observacion", length = 255)
     private String observacion;
 
+    @Column(name = "paypal_order_id", length = 64, unique = true)
+    private String paypalOrderId;
+
+    @Column(name = "paypal_capture_id", length = 64)
+    private String paypalCaptureId;
+
+    @Column(name = "paypal_total_usd", precision = 12, scale = 2)
+    private BigDecimal paypalTotalUsd;
+
     // Productos del pedido (tabla detalle_pedido)
     @OneToMany(mappedBy = "pedido")
     @OrderBy("idDetalle ASC")

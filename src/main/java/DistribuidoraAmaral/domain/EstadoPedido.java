@@ -16,6 +16,7 @@ import java.util.List;
  */
 public enum EstadoPedido {
 
+    PENDIENTE_PAGO("warning"),
     RECIBIDO("primary"),
     CONFIRMADO("info"),
     LISTO_DESPACHO("warning"),
@@ -41,7 +42,7 @@ public enum EstadoPedido {
             case CONFIRMADO -> List.of(LISTO_DESPACHO, CANCELADO);
             case LISTO_DESPACHO -> List.of(ENTREGADO, NO_ENTREGADO);
             case NO_ENTREGADO -> List.of(LISTO_DESPACHO, CANCELADO);
-            case ENTREGADO, CANCELADO -> List.of();
+            case PENDIENTE_PAGO, ENTREGADO, CANCELADO -> List.of();
         };
     }
 

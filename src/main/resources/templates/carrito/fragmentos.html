@@ -101,7 +101,7 @@
                             <form th:action="@{/carrito/pedido}" method="post">
                                 <div class="mb-3">
                                     <label class="form-label" for="metodoPago">[[#{carrito.metodoPago}]]</label>
-                                    <select class="form-select" name="metodoPago" id="metodoPago" required>
+                                    <select class="form-select" name="metodoPago" id="metodoPago">
                                         <option value="SINPE">[[#{pedido.pago.SINPE}]]</option>
                                         <option value="TRANSFERENCIA">[[#{pedido.pago.TRANSFERENCIA}]]</option>
                                         <option value="EFECTIVO">[[#{pedido.pago.EFECTIVO}]]</option>
@@ -122,6 +122,10 @@
                                 </div>
                                 <button type="submit" class="btn btn-success w-100">
                                     <i class="fa-solid fa-paper-plane"></i> [[#{carrito.realizarPedido}]]
+                                </button>
+                                <button type="submit" class="btn btn-primary w-100 mt-2"
+                                        th:formaction="@{/paypal/checkout}">
+                                    [[#{carrito.pagarPaypal}]]
                                 </button>
                             </form>
                             <a th:href="@{/catalogo}" class="btn btn-outline-success w-100 mt-2">

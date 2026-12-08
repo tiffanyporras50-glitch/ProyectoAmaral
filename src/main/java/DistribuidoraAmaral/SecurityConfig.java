@@ -80,7 +80,7 @@ public class SecurityConfig {
                 .requestMatchers("/cliente/**")
                     .hasRole("CLIENTE")
 
-                .requestMatchers("/carrito/**")
+                .requestMatchers("/carrito/**", "/paypal/**")
                     .hasRole("CLIENTE")
 
                 .requestMatchers("/bodega/**")
